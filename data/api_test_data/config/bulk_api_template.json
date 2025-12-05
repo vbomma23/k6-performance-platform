@@ -1,0 +1,120 @@
+{
+  "metadata": {
+    "total_apis": 314,
+    "get_apis_percentage": 60,
+    "crud_apis_percentage": 40,
+    "categories": [
+      "appointments", "patients", "billing", "prescriptions",
+      "lab_results", "documents", "insurance", "providers",
+      "schedules", "clinical_notes", "allergies", "medications"
+    ]
+  },
+  "load_test_profiles": {
+    "light_load": {
+      "description": "Basic CRUD operations with 60/40 GET/POST distribution",
+      "api_distribution": {
+        "GET": 60,
+        "POST": 25,
+        "PUT": 10,
+        "DELETE": 5
+      },
+      "target_rps": 50,
+      "concurrent_users": 10
+    },
+    "heavy_load": {
+      "description": "High-volume testing simulating peak usage",
+      "api_distribution": {
+        "GET": 70,
+        "POST": 20,
+        "PUT": 7,
+        "DELETE": 3
+      },
+      "target_rps": 500,
+      "concurrent_users": 100
+    },
+    "crud_intensive": {
+      "description": "CRUD-heavy workload for data integrity testing",
+      "api_distribution": {
+        "GET": 40,
+        "POST": 30,
+        "PUT": 20,
+        "DELETE": 10
+      },
+      "target_rps": 100,
+      "concurrent_users": 25
+    }
+  },
+  "api_categories": {
+    "appointments": {
+      "endpoints": [
+        {"path": "/api/appointments", "methods": ["GET", "POST"]},
+        {"path": "/api/appointments/{id}", "methods": ["GET", "PUT", "DELETE"]},
+        {"path": "/api/appointments/search", "methods": ["GET"]},
+        {"path": "/api/appointments/slots", "methods": ["GET"]},
+        {"path": "/api/appointments/{id}/reschedule", "methods": ["POST"]}
+      ],
+      "priority": 1,
+      "complexity": "medium",
+      "dependencies": ["patients", "providers"]
+    },
+    "patients": {
+      "endpoints": [
+        {"path": "/api/patients", "methods": ["GET", "POST"]},
+        {"path": "/api/patients/{id}", "methods": ["GET", "PUT", "DELETE"]},
+        {"path": "/api/patients/search", "methods": ["GET"]},
+        {"path": "/api/patients/{id}/demographics", "methods": ["GET", "PUT"]},
+        {"path": "/api/patients/{id}/insurance", "methods": ["GET", "POST"]}
+      ],
+      "priority": 1,
+      "complexity": "high",
+      "dependencies": []
+    }
+  },
+  "common_generators": {
+    "healthcare_timestamp": {
+      "type": "timestamp",
+      "config": {
+        "format": "%Y-%m-%dT%H:%M:%SZ",
+        "range_days": 365
+      }
+    },
+    "patient_id": {
+      "type": "healthcare_id",
+      "config": {
+        "type": "patient",
+        "prefix": "PT"
+      }
+    },
+    "pagination": {
+      "limit": {
+        "type": "random_int",
+        "config": {"min": 10, "max": 100}
+      },
+      "offset": {
+        "type": "random_int",
+        "config": {"min": 0, "max": 1000}
+      }
+    }
+  },
+  "method_templates": {
+    "GET": {
+      "query_params": {
+        "limit": {"$ref": "#/common_generators/pagination/limit"},
+        "offset": {"$ref": "#/common_generators/pagination/offset"},
+        "since": {"$ref": "#/common_generators/healthcare_timestamp"}
+      }
+    },
+    "POST": {
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "request_body": {
+        "id": {
+          "type": "uuid"
+        },
+        "created_at": {"$ref": "#/common_generators/healthcare_timestamp"}
+      }
+    }
+  }
+}
+

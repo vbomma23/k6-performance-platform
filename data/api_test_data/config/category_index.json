@@ -1,0 +1,56 @@
+{
+  "appointments": {
+    "description": "APIs for Appointments operations",
+    "count": 4,
+    "priority": 1,
+    "tier": "core_apis"
+  },
+  "patients": {
+    "description": "APIs for Patients operations",
+    "count": 4,
+    "priority": 1,
+    "tier": "core_apis"
+  },
+  "doctors": {
+    "description": "APIs for Doctors operations",
+    "count": 2,
+    "priority": 1,
+    "tier": "core_apis"
+  },
+  "billing": {
+    "description": "APIs for Billing operations",
+    "count": 4,
+    "priority": 2,
+    "tier": "business_apis"
+  },
+  "prescriptions": {
+    "description": "APIs for Prescriptions operations",
+    "count": 2,
+    "priority": 2,
+    "tier": "business_apis"
+  },
+  "medical_records": {
+    "description": "APIs for Medical Records operations",
+    "count": 2,
+    "priority": 2,
+    "tier": "business_apis"
+  },
+  "insurance": {
+    "description": "APIs for Insurance operations",
+    "count": 2,
+    "priority": 2,
+    "tier": "business_apis"
+  },
+  "reports": {
+    "description": "APIs for Reports operations",
+    "count": 3,
+    "priority": 3,
+    "tier": "support_apis"
+  },
+  "authentication": {
+    "description": "APIs for Authentication operations",
+    "count": 3,
+    "priority": 3,
+    "tier": "support_apis"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "category": "appointments",
+  "description": "APIs for Appointments operations",
+  "apis": [
+    {
+      "endpoint": "/api/appointments",
+      "method": "GET",
+      "category": "appointments",
+      "priority": 1,
+      "query_params": {
+        "limit": 54,
+        "offset": 269,
+        "date": "2025-08-09",
+        "provider": "DR24740"
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 10
+    },
+    {
+      "endpoint": "/api/appointments",
+      "method": "POST",
+      "category": "appointments",
+      "priority": 1,
+      "query_params": {},
+      "request_body": {
+        "id": "c0ba455c-995c-4399-816c-17aad1a2ebba",
+        "created_at": "2025-08-06T09:15:51.070478+00:00",
+        "patient_id": "PT582624",
+        "provider_id": "DR59537",
+        "scheduled_time": "2025-09-01T09:15:51Z",
+        "reason": "Consultation"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 5
+    },
+    {
+      "endpoint": "/api/appointments/{id}",
+      "method": "PUT",
+      "category": "appointments",
+      "priority": 1,
+      "query_params": {},
+      "request_body": {
+        "updated_at": "2025-08-06T09:15:51.070496+00:00",
+        "status": "Cancelled"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 5
+    },
+    {
+      "endpoint": "/api/appointments/{id}",
+      "method": "DELETE",
+      "category": "appointments",
+      "priority": 1,
+      "query_params": {},
+      "request_body": {},
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 5
+    }
+  ]
+}

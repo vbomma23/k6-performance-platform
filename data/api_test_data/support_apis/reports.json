@@ -1,0 +1,103 @@
+{
+  "category": "reports",
+  "description": "APIs for Reports operations",
+  "apis": [
+    {
+      "endpoint": "/api/reports/appointments",
+      "method": "GET",
+      "category": "reports",
+      "priority": 3,
+      "query_params": {
+        "limit": 57,
+        "offset": 358,
+        "date": "2025-08-12",
+        "provider": "DR54626"
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "endpoint": "/api/reports/billing",
+      "method": "GET",
+      "category": "reports",
+      "priority": 3,
+      "query_params": {
+        "limit": 14,
+        "offset": 471
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "endpoint": "/api/reports/patients",
+      "method": "GET",
+      "category": "reports",
+      "priority": 3,
+      "query_params": {
+        "limit": 78,
+        "offset": 120,
+        "since": "2025-06-10T09:15:51Z",
+        "status": "Arrived"
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "category": "insurance",
+  "description": "APIs for Insurance operations",
+  "apis": [
+    {
+      "endpoint": "/api/insurance/verify",
+      "method": "POST",
+      "category": "insurance",
+      "priority": 2,
+      "query_params": {},
+      "request_body": {
+        "id": "b6d9e761-bf69-414d-a7bd-b4d972e64167",
+        "created_at": "2025-08-06T09:15:51.070560+00:00"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 1
+    },
+    {
+      "endpoint": "/api/insurance/claims",
+      "method": "GET",
+      "category": "insurance",
+      "priority": 2,
+      "query_params": {
+        "limit": 76,
+        "offset": 342
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  ]
+}

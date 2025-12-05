@@ -1,0 +1,79 @@
+{
+  "realistic_ehr_usage": {
+    "name": "Realistic EHR Usage",
+    "description": "Simulates real-world EHR usage patterns",
+    "api_weights": {
+      "GET:/api/appointments": 10,
+      "GET:/api/patients": 10,
+      "GET:/api/schedules": 10,
+      "GET:/api/providers": 10,
+      "POST:/api/appointments": 5,
+      "PUT:/api/patients": 5,
+      "GET:/api/billing": 5,
+      "GET:/api/prescriptions": 5
+    },
+    "user_behavior": {
+      "think_time": {
+        "min": 1,
+        "max": 5
+      },
+      "session_duration": "15m",
+      "ramp_up": "2m"
+    },
+    "method_distribution": {
+      "GET": 65,
+      "POST": 20,
+      "PUT": 10,
+      "DELETE": 5
+    }
+  },
+  "peak_load": {
+    "name": "Peak Load Testing",
+    "description": "Tests system under maximum expected load",
+    "api_weights": {
+      "GET:/api/appointments": 15,
+      "GET:/api/patients": 12,
+      "POST:/api/appointments": 8,
+      "GET:/api/schedules": 10
+    },
+    "user_behavior": {
+      "think_time": {
+        "min": 0.5,
+        "max": 2
+      },
+      "session_duration": "30m",
+      "ramp_up": "5m"
+    },
+    "method_distribution": {
+      "GET": 70,
+      "POST": 18,
+      "PUT": 8,
+      "DELETE": 4
+    }
+  },
+  "crud_stress": {
+    "name": "CRUD Stress Test",
+    "description": "Heavy CRUD operations for data integrity",
+    "api_weights": {
+      "POST:/api/patients": 10,
+      "PUT:/api/patients": 8,
+      "DELETE:/api/patients": 5,
+      "POST:/api/appointments": 10,
+      "PUT:/api/appointments": 8
+    },
+    "user_behavior": {
+      "think_time": {
+        "min": 0.1,
+        "max": 1
+      },
+      "session_duration": "10m",
+      "ramp_up": "1m"
+    },
+    "method_distribution": {
+      "GET": 40,
+      "POST": 30,
+      "PUT": 20,
+      "DELETE": 10
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "last_updated": "2025-08-06",
+    "total_apis": 26,
+    "categories": 8,
+    "description": "Comprehensive healthcare API test data organization"
+  },
+  "structure": {
+    "core_apis": {
+      "description": "High-frequency, business-critical APIs",
+      "priority": 1,
+      "categories": ["appointments", "patients", "doctors"]
+    },
+    "business_apis": {
+      "description": "Standard business operations",
+      "priority": 2,
+      "categories": ["billing", "prescriptions", "medical_records", "insurance"]
+    },
+    "support_apis": {
+      "description": "Supporting and administrative functions",
+      "priority": 3,
+      "categories": ["reports", "authentication"]
+    }
+  },
+  "load_testing": {
+    "method_distribution": {
+      "GET": 60,
+      "POST": 25,
+      "PUT": 10,
+      "DELETE": 5
+    },
+    "priority_weights": {
+      "core_apis": 50,
+      "business_apis": 35,
+      "support_apis": 15
+    }
+  }
+}
+

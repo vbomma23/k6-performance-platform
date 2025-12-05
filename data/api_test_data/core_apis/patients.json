@@ -1,0 +1,130 @@
+{
+  "category": "patients",
+  "description": "APIs for Patients operations",
+  "apis": [
+    {
+      "endpoint": "/api/patients",
+      "method": "GET",
+      "category": "patients",
+      "priority": 1,
+      "query_params": {
+        "limit": 25,
+        "offset": 215,
+        "since": "2025-07-08T09:15:51Z",
+        "status": "Arrived"
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 10
+    },
+    {
+      "endpoint": "/api/patients",
+      "method": "POST",
+      "category": "patients",
+      "priority": 1,
+      "query_params": {},
+      "request_body": {
+        "id": "6f488bfc-040a-4696-8fff-aa542b54cbf7",
+        "created_at": "2025-08-06T09:15:51.070514+00:00",
+        "first_name": "John",
+        "last_name": "Wilson",
+        "email": "sarah701@example.com",
+        "phone": "555-277-9828"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [
+        {
+          "name": "minimal_patient",
+          "description": "Minimal patient creation",
+          "request_body": {
+            "first_name": "Test",
+            "last_name": "Patient",
+            "email": "test@example.com"
+          }
+        },
+        {
+          "name": "complete_patient",
+          "description": "Complete patient with all fields",
+          "request_body": {
+            "first_name": "John",
+            "last_name": "Doe",
+            "email": "john.doe@example.com",
+            "phone": "555-123-4567",
+            "date_of_birth": "1990-01-01",
+            "gender": "Male"
+          }
+        }
+      ],
+      "weight": 5
+    },
+    {
+      "endpoint": "/api/patients/{id}",
+      "method": "GET",
+      "category": "patients",
+      "priority": 1,
+      "query_params": {
+        "limit": 38,
+        "offset": 494,
+        "since": "2025-08-04T09:15:51Z",
+        "status": "Confirmed"
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 10
+    },
+    {
+      "endpoint": "/api/patients/{id}",
+      "method": "PUT",
+      "category": "patients",
+      "priority": 1,
+      "query_params": {},
+      "request_body": {
+        "updated_at": "2025-08-06T09:15:51.070528+00:00",
+        "status": "Complete"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 5
+    }
+  ]
+}

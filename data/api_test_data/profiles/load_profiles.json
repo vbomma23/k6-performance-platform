@@ -1,0 +1,77 @@
+{
+  "healthcare_realistic": {
+    "name": "Healthcare Realistic Usage",
+    "description": "Simulates real-world healthcare system usage patterns",
+    "total_apis": 26,
+    "method_distribution": {
+      "GET": 65,
+      "POST": 20,
+      "PUT": 10,
+      "DELETE": 5
+    },
+    "category_weights": {
+      "appointments": 25,
+      "patients": 20,
+      "doctors": 15,
+      "billing": 15,
+      "prescriptions": 10,
+      "medical_records": 8,
+      "insurance": 5,
+      "reports": 2,
+      "authentication": 0
+    },
+    "target_rps": 100,
+    "concurrent_users": 25,
+    "think_time_range": {
+      "min": 1.0,
+      "max": 5.0
+    }
+  },
+  "peak_hours": {
+    "name": "Peak Hours Load",
+    "description": "High-volume testing for peak healthcare hours (8AM-6PM)",
+    "total_apis": 26,
+    "method_distribution": {
+      "GET": 70,
+      "POST": 18,
+      "PUT": 8,
+      "DELETE": 4
+    },
+    "category_weights": {
+      "appointments": 35,
+      "patients": 25,
+      "doctors": 20,
+      "billing": 10,
+      "prescriptions": 10
+    },
+    "target_rps": 500,
+    "concurrent_users": 100,
+    "think_time_range": {
+      "min": 0.5,
+      "max": 2.0
+    }
+  },
+  "administrative_load": {
+    "name": "Administrative Operations",
+    "description": "Heavy administrative and reporting operations",
+    "total_apis": 26,
+    "method_distribution": {
+      "GET": 80,
+      "POST": 15,
+      "PUT": 4,
+      "DELETE": 1
+    },
+    "category_weights": {
+      "reports": 40,
+      "billing": 25,
+      "insurance": 20,
+      "medical_records": 15
+    },
+    "target_rps": 50,
+    "concurrent_users": 10,
+    "think_time_range": {
+      "min": 2.0,
+      "max": 8.0
+    }
+  }
+}

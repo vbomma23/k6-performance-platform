@@ -1,0 +1,68 @@
+{
+  "category": "doctors",
+  "description": "APIs for Doctors operations",
+  "apis": [
+    {
+      "endpoint": "/api/doctors",
+      "method": "GET",
+      "category": "doctors",
+      "priority": 1,
+      "query_params": {
+        "limit": 10,
+        "offset": 309
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    },
+    {
+      "endpoint": "/api/doctors/{id}/schedule",
+      "method": "GET",
+      "category": "doctors",
+      "priority": 1,
+      "query_params": {
+        "limit": 86,
+        "offset": 175
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 2
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "cache_size": 2000,
+  "batch_size": 25,
+  "memory_limit_mb": 128,
+  "use_async_loading": false,
+  "pool_sizes": {
+    "timestamps": 500,
+    "uuids": 500,
+    "healthcare_ids": 1000
+  },
+  "api_count": 4,
+  "recommended_categories": 5
+}

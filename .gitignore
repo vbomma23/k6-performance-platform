@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+
+# Locust
+*.csv
+*.stats
+
+# Hatch/uv
+.uv/
+uv.lock
+
+# IDEs
+.idea/
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Misc
+.DS_Store
+
+# Ignore log files and log directory
+logs/
+!logs/.gitkeep
+
+# Ignore users.json
+data/users.json
+
+#ignore report files
+reports/
+.ruff_cache/
+
+.vscode/

@@ -1,0 +1,53 @@
+{
+  "category": "prescriptions",
+  "description": "APIs for Prescriptions operations",
+  "apis": [
+    {
+      "endpoint": "/api/prescriptions",
+      "method": "GET",
+      "category": "prescriptions",
+      "priority": 2,
+      "query_params": {
+        "limit": 68,
+        "offset": 343
+      },
+      "request_body": {},
+      "headers": {},
+      "variations": [
+        {
+          "name": "minimal_params",
+          "description": "Minimal query parameters",
+          "query_params": {
+            "limit": 10
+          }
+        },
+        {
+          "name": "full_params",
+          "description": "Full set of query parameters",
+          "query_params": {
+            "limit": 100,
+            "offset": 0,
+            "sort": "created_at"
+          }
+        }
+      ],
+      "weight": 6
+    },
+    {
+      "endpoint": "/api/prescriptions",
+      "method": "POST",
+      "category": "prescriptions",
+      "priority": 2,
+      "query_params": {},
+      "request_body": {
+        "id": "bd570344-22e7-4a61-ac55-19fa06fb2b16",
+        "created_at": "2025-08-06T09:15:51.070551+00:00"
+      },
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "variations": [],
+      "weight": 3
+    }
+  ]
+}

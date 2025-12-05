@@ -1,0 +1,121 @@
+[project]
+name = "drchrono-performance-test"
+version = "0.1.0"
+description = "DrChrono Performance testing project using Locust for load and stress testing."
+requires-python = ">=3.13"
+dependencies = [
+    "locust>=2.37.14",
+    "beautifulsoup4~=4.13.4",
+    "python-dotenv>=1.1.1",
+    "requests>=2.32.4",
+    "urllib3~=2.5.0",
+    "locust-plugins>=4.7.0",
+    "psycogreen==1.0.2",
+    "psycopg2-binary==2.9.10",
+    "ruff>=0.12.7"
+]
+
+[tool.ruff]
+# Same exclude configuration...
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+]
+
+line-length = 100
+target-version = "py313"  # Add this for your Python version
+
+[tool.ruff.lint]
+# Add comprehensive rule selection
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # isort
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "UP",   # pyupgrade
+    "PL",   # pylint
+    "SIM",  # flake8-simplify
+    "RET",  # flake8-return
+    "PIE",  # flake8-pie
+    "PTH",  # flake8-use-pathlib
+    "ERA",  # eradicate (commented code)
+    "PD",   # pandas-vet
+    "NPY",  # numpy
+]
+
+ignore = [
+    "E501",     # line too long (handled by formatter)
+    "PLR0913",  # too many arguments (common in performance testing)
+    "PLR0912",  # too many branches (acceptable for response handlers)
+    "PLR2004",  # magic values (common in test data)
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests and CLI scripts
+"tests/*.py" = [
+    "S101",     # Allow assert statements in tests
+    "PLR2004",  # Allow magic values in tests
+    "T201",     # Allow print in test debugging
+]
+
+# Allow print statements and complex functions in CLI scripts
+"cli/*.py" = [
+    "T201",     # Allow print statements in CLI tools
+    "C901",     # Allow complex functions in CLI validation
+    "PLR0912",  # Allow many branches in validation logic
+    "PLR0915",  # Allow many statements in validation functions
+    "PLC0415",  # Allow imports inside functions for optional dependencies
+    "BLE001",   # Allow broad exception catching in CLI tools
+    "F841",     # Allow unused variables in validation scripts
+    "PLR2004",  # Allow magic values in validation thresholds
+]
+
+# Performance test specific patterns
+"src/tasks/*.py" = [
+    "PLR0915",  # Allow many statements in task methods
+    "C901",     # Allow complexity in performance scenarios
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12  # Slightly higher for performance testing complexity
+
+[tool.ruff.lint.pylint]
+max-args = 8  # Your methods have many parameters
+max-branches = 15
+max-statements = 60
+
+[tool.ruff.lint.isort]
+known-first-party = ["src"]
+force-sort-within-sections = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
